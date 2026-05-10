@@ -14,6 +14,7 @@ RUN uv sync --no-install-project --no-dev
 # Install application packages
 COPY finbot/ ./finbot/
 COPY rag_tool/ ./rag_tool/
+COPY api.py ./
 RUN uv sync --no-dev
 
 # Writable dirs for ephemeral data (disk cache + RAG ingestion staging)
@@ -25,4 +26,4 @@ ENV PYTHONDONTWRITEBYTECODE=1
 EXPOSE 8080
 
 # --workers 1: InMemorySessionService is per-process; multiple workers break session continuity
-CMD ["uv", "run", "uvicorn", "finbot.api:app", "--host", "0.0.0.0", "--port", "8080", "--workers", "1", "--loop", "uvloop"]
+CMD ["uv", "run", "uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8080", "--workers", "1", "--loop", "uvloop"]

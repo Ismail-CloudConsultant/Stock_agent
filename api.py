@@ -16,9 +16,9 @@ from google.adk.sessions import InMemorySessionService
 from google.genai import types
 from pydantic import BaseModel
 
-load_dotenv(dotenv_path=Path(__file__).parent.parent / ".env")
+load_dotenv(dotenv_path=Path(__file__).parent / ".env")
 
-from .agent import root_agent  # noqa: E402
+from finbot.agent import root_agent  # noqa: E402
 
 logger = logging.getLogger(__name__)
 
@@ -93,8 +93,8 @@ async def chat(request: ChatRequest) -> ChatResponse:
 # RAG ingestion endpoints
 # ---------------------------------------------------------------------------
 
-_ENV_FILE = Path(__file__).parent.parent / ".env"
-_DOCUMENTS_DIR = Path(__file__).parent.parent / "rag_tool" / "documents"
+_ENV_FILE = Path(__file__).parent / ".env"
+_DOCUMENTS_DIR = Path(__file__).parent / "rag_tool" / "documents"
 
 
 class IngestResponse(BaseModel):
